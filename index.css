@@ -1,0 +1,53 @@
+import { Book } from "../types";
+import { Book as BookIcon, Download, Clock, FileText } from "lucide-react";
+import { downloadBookPDF } from "../lib/pdf";
+
+interface BookCardProps {
+  book: Book;
+}
+
+export function BookCard({ book }: BookCardProps) {
+  return (
+    <div className="bg-white rounded-2xl border border-stone-200 p-6 hover:shadow-lg transition-all group">
+      <div className="flex items-start gap-4">
+        <div className="w-12 h-16 bg-stone-900 rounded-lg flex items-center justify-center text-white shrink-0 shadow-inner">
+          <BookIcon size={24} />
+        </div>
+        <div className="flex-1 min-w-0">
+          <h3 className="font-bold text-lg text-stone-900 truncate group-hover:text-emerald-600 transition-colors">
+            {book.title}
+          </h3>
+          <p className="text-stone-500 text-sm mb-3">by {book.authorName}</p>
+          
+          <div className="flex flex-wrap gap-3 text-xs font-medium text-stone-400">
+            <div className="flex items-center gap-1">
+              <FileText size={14} />
+              <span>{book.numChapters} Chapters</span>
+            </div>
+            <div className="flex items-center gap-1">
+              <Clock size={14} />
+              <span>{new Date(book.createdAt).toLocaleDateString()}</span>
+            </div>
+          </div>
+        </div>
+        
+        <button
+          onClick={() => downloadBookPDF(book)}
+          className="p-2 rounded-full hover:bg-emerald-50 text-stone-400 hover:text-emerald-600 transition-colors"
+          title="Download PDF"
+        >
+          <Download size={20} />
+        </button>
+      </div>
+      
+      <div className="mt-4 pt-4 border-t border-stone-100 flex justify-between items-center">
+        <span className="text-[10px] uppercase tracking-widest font-bold text-stone-300">
+          {book.genre} / {book.language}
+        </span>
+        <span className="text-xs font-mono text-stone-400">
+          {book.wordCount.toLocaleString()} words
+        </span>
+      </div>
+    </div>
+  );
+}
